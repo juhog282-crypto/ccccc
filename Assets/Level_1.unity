@@ -857,6 +857,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3440432107215333034, guid: c876a5a477c407046bd7c9cf555e0747, type: 3}
+      propertyPath: restartDelay
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 8427048706557028686, guid: c876a5a477c407046bd7c9cf555e0747, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.76

@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class playercontroler : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class playercontroler : MonoBehaviour
     public float jumpForce = 5f;
     public Transform groundCheck;
     public LayerMask groundLayer;
-
+    private bool isInvincible = false;
     private Rigidbody2D rb;
     private Animator pAni;
     private bool isGrounded;
@@ -48,24 +49,62 @@ public class playercontroler : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // 로그 1: 충돌 여부 확인
         
-
-        if (collision.CompareTag("Respawn"))
+        if (collision.CompareTag("Item"))
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            isInvincible = true;
+            GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.5f); 
+            Invoke("DeactivateInvincibility", 3f); 
+            Destroy(collision.gameObject);
         }
 
+        
+        if (collision.CompareTag("Respawn") || collision.CompareTag("Enemy"))
+        {
+            if (!isInvincible) 
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            }
+        }
         if (collision.CompareTag("Finish"))
         {
             collision.GetComponent<Level_Object>().MoveToNextLevel();
         }
+    }
+    public void ApplySpeedBoost(float amount, float time)
+    {
+        StartCoroutine(SpeedBoostRoutine(amount, time));
+    }
 
-        if (collision.CompareTag("Enemy"))
-        {
-           
-          
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        }
+    private IEnumerator SpeedBoostRoutine(float amount, float time)
+    {
+        moveSpeed += amount; 
+        GetComponent<SpriteRenderer>().color = Color.cyan; 
+
+        yield return new WaitForSeconds(time); 
+
+        moveSpeed -= amount;
+        GetComponent<SpriteRenderer>().color = Color.white; 
+    }
+    public void ApplyJumpBoost(float amount, float time)
+    {
+        StartCoroutine(JumpBoostRoutine(amount, time));
+    }
+
+    private IEnumerator JumpBoostRoutine(float amount, float time)
+    {
+       
+        jumpForce += amount;
+        GetComponent<SpriteRenderer>().color = Color.yellow; 
+
+        yield return new WaitForSeconds(time);
+
+        jumpForce -= amount;
+        GetComponent<SpriteRenderer>().color = Color.white;
+    }
+    void DeactivateInvincibility()
+    {
+        isInvincible = false;
+        GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1f); 
     }
 }
