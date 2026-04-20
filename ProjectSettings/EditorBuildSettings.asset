@@ -20,6 +20,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Level_4.unity
     guid: 8f8f01c308b490d4c922da20121f1eed
+  - enabled: 1
+    path: Assets/Level_5.unity
+    guid: 185f4bdca3bd2b84bbf54844313a729a
+  - enabled: 1
+    path: Assets/end.unity
+    guid: c529c4eeea60bd140b8cbd26835b5a3c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
