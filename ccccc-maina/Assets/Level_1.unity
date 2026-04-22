@@ -20840,7 +20840,7 @@ SpriteRenderer:
   m_SortingOrder: 40
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8163747045816357467, guid: cb28d6637da7b724e917891e56f6e0e9, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.35048345, g: 0.8113208, b: 0.34825563, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
